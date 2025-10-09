@@ -9,9 +9,9 @@ const Footer = () => {
         <footer className="relative bg-gray-900 text-gray-300 bottom-0">
             <div className="max-w-screen-2xl mx-auto px-6 py-12 grid lg:grid-cols-4 md:grid-cols-2 gap-10">
                 <div>
-                    <h2 className="text-white text-2xl font-bold mb-4">ShopEase</h2>
+                    <h2 className="text-white text-2xl font-bold mb-4">e-Shop</h2>
                     <p className="text-sm leading-6">
-                        ShopNext is your trusted online marketplace for fashion,
+                        e-Shop is your trusted online marketplace for fashion,
                         electronics, and lifestyle products. We bring quality products
                         at unbeatable prices, with fast and secure delivery.
                     </p>
