@@ -12,7 +12,7 @@ function Navbar() {
       <div className="container mx-auto px-4 md:px-16 lg:px-24 flex justify-between items-center py-3">
         {/* Logo */}
         <div className="text-xl font-extrabold text-red-600">
-          <Link to="/home">e-Shop</Link>
+          <Link to="/home" className='text-3xl'>e-Shop</Link>
         </div>
 
         {/* Search Bar */}
