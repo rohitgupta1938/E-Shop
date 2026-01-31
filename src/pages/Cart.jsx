@@ -1,10 +1,15 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Shop from './Shop'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import emptyCart from '../assets/images/emptyCart.png'
 import { FaTrashAlt } from 'react-icons/fa';
+import { removeFromCart,increaseQuantity,decreaseQuantity } from '../redux/cartSlice';
+import { useNavigate } from 'react-router-dom';
 function Cart() {
     const cart = useSelector((state => state.cart));
+    const [address, setAddress] = useState('main stret, 001')
+    const dispatch = useDispatch();
+    const navigate=useNavigate();
     return (
         <div>
             {cart.products.length > 0 ?
@@ -43,9 +48,11 @@ function Cart() {
                                         </p>
 
                                         <div className="flex justify-start md:justify-center items-center gap-3 mt-2 md:mt-0">
-                                            <button className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300">-</button>
+                                            <button className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300" onClick={()=> dispatch(decreaseQuantity(product.id))}>-</button>
                                             <p className="w-6 text-center font-medium">{product.quantity}</p>
-                                            <button className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300">+</button>
+                                            <button className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300" onClick={()=>{
+                                                dispatch(increaseQuantity(product.id))
+                                            }}>+</button>
                                         </div>
 
                                         <p className="text-gray-700 font-medium text-sm md:text-center mt-3 md:mt-0">
@@ -54,7 +61,7 @@ function Cart() {
                                         </p>
 
                                         <div className="flex justify-start md:justify-center mt-3 md:mt-0">
-                                            <button className="p-2 rounded-full hover:bg-red-100 transition">
+                                            <button className="p-2 rounded-full hover:bg-red-100 transition" onClick={()=> dispatch(removeFromCart(product.id))}>
                                                 <FaTrashAlt className="text-red-500 hover:text-red-600 text-lg" />
                                             </button>
                                         </div>
@@ -70,7 +77,7 @@ function Cart() {
 
                             <div className="flex justify-between items-center text-gray-700 mb-3 text-sm sm:text-base">
                                 <span>Total Items</span>
-                                <span className="font-medium">{cart.products.length}</span>
+                                <span className="font-medium">{cart.totalQuantity}</span>
                             </div>
 
                             <div className="flex justify-between items-center text-gray-700 mb-3 text-sm sm:text-base">
@@ -89,10 +96,10 @@ function Cart() {
                             </div>
 
                             <div className="p-2  rounded-xl border">
-                                <h4 className="font-semibold text-red-800 mb-2 text-sm sm:text-base">Delivery Details</h4>
+                                <h4 className="font-semibold text-red-600 mb-2 text-sm sm:text-base">Delivery Details</h4>
                                 <div className="text-gray-700 text-sm sm:text-base">
-                                    <p><span className="font-medium">From:</span> Warehouse A, Mumbai</p>
-                                    <p><span className="font-medium">To:</span> Rohit Gupta, New Delhi</p>
+                                    <p><span className="font-medium">From:</span> {address}</p>
+                                    <p><span className="font-medium">To:</span> Rohit Gupta, Siwan, Bihar</p>
                                 </div>
                                 <button className="mt-3 text-blue-600 hover:text-blue-700 text-sm font-medium underline">
                                     Change Address
@@ -104,7 +111,8 @@ function Cart() {
                                 <span>${cart.totalPrice?.toFixed(2) || "0.00"}</span>
                             </div>
 
-                            <button className="w-full mt-6 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white py-3 rounded-xl font-medium text-base transition duration-200">
+                            <button className="w-full mt-6 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white py-3 rounded-xl font-medium text-base transition duration-200"
+                            onClick={()=>navigate('/checkout')}>
                                 Proceed to Checkout
                             </button>
                         </div>

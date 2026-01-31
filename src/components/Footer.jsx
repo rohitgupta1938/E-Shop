@@ -74,7 +74,7 @@ const Footer = () => {
 
 
             <div className="border-t border-gray-700 py-4 text-center text-sm text-gray-400">
-                © {new Date().getFullYear()} ShopEase. All rights reserved.
+                @{new Date().getFullYear()} ShopEase Pvt Ltd Greater Noida.
             </div>
         </footer>
     );

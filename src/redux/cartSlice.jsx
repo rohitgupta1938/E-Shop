@@ -33,8 +33,45 @@ const cartSlice = createSlice({
             state.totalQuantity += 1;
             state.totalPrice += newItem.price;
         },
+        removeFromCart(state, action) {
+            const id = action.payload;
+            const findItem = state.products.find((item) => item.id === id);
+            if (findItem) {
+                state.totalPrice = findItem.totalPrice;
+                state.totalQuantity = findItem.quantity;
+                state.products = state.products.filter((item) => item.id !== id);
+            }
+        },
+        increaseQuantity(state, action) {
+            const id = action.payload;
+            const findItem = state.products.find((item) => item.id === id);
+            if (findItem) {
+                findItem.quantity++;
+                findItem.totalPrice += findItem.price;
+                state.totalQuantity++;
+                state.totalPrice += findItem.price;
+            }
+        },
+        decreaseQuantity(state, action) {
+            const id = action.payload;
+            const findItem = state.products.find((item) => item.id === id);
+            if (findItem.quantity > 1) {
+                if (findItem) {
+                    findItem.quantity--;
+                    findItem.totalPrice -= findItem.price;
+                    state.totalQuantity--;
+                    state.totalPrice -= findItem.price;
+                }
+            }
+        },
+        clearCart(state) {
+            state.products = [];
+            state.totalQuantity = 0;
+            state.totalPrice = 0;
+        }
+
     },
 });
 
-export const { addToCart } = cartSlice.actions;
+export const { addToCart, removeFromCart, increaseQuantity, decreaseQuantity ,clearCart} = cartSlice.actions;
 export default cartSlice.reducer;
